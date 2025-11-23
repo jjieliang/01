@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>A2 數位學習工作坊(二)－因材網互動導覽</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f7;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #4b7bec, #a55eea);
+      color: white;
+      padding: 1.5rem 1rem;
+    }
+    header h1 {
+      margin: 0 0 0.25rem 0;
+      font-size: 1.6rem;
+    }
+    header p {
+      margin: 0.1rem 0;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+    .container {
+      display: flex;
+      min-height: calc(100vh - 90px);
+    }
+    nav {
+      width: 260px;
+      background: #fff;
+      border-right: 1px solid #ddd;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      align-self: flex-start;
+    }
+    nav h2 {
+      font-size: 1rem;
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+    }
+    .nav-btn {
+      width: 100%;
+      border: none;
+      padding: 0.5rem 0.75rem;
+      margin-bottom: 0.4rem;
+      text-align: left;
+      border-radius: 0.5rem;
+      background: #f1f2f6;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .nav-btn:hover {
+      background: #dfe4ff;
+      transform: translateX(2px);
+    }
+    .nav-btn.active {
+      background: #4b7bec;
+      color: #fff;
+    }
+    main {
+      flex: 1;
+      padding: 1.5rem 1rem 2rem 1rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .card h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.1rem;
+    }
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      background: #e4ecff;
+      color: #3052c8;
+      margin-left: 0.25rem;
+    }
+    .toggle-btn {
+      border: none;
+      background: #f1f2f6;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .toggle-btn:hover {
+      background: #e0e4ff;
+    }
+    .card-content.collapsed {
+      display: none;
+    }
+    ul {
+      padding-left: 1.2rem;
+      margin: 0.4rem 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid #eee;
+      padding: 0.4rem 0.5rem;
+      text-align: left;
+    }
+    th {
+      background: #f8f8ff;
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: #f1f2f6;
+      margin-right: 0.25rem;
+    }
+    .link {
+      color: #3867d6;
+      text-decoration: none;
+    }
+    .link:hover {
+      text-decoration: underline;
+    }
+    /* 小測驗 */
+    .quiz-question {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #eee;
+    }
+    .quiz-question p {
+      margin: 0 0 0.2rem 0;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .quiz-option {
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .quiz-result {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .btn-primary {
+      border: none;
+      background: #4b7bec;
+      color: #fff;
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.75rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #3953c7;
+    }
+    /* 實作規劃區 */
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      border-radius: 0.75rem;
+      border: 1px solid #ddd;
+      padding: 0.5rem 0.6rem;
+      font-family: inherit;
+      resize: vertical;
+      font-size: 0.9rem;
+    }
+    .note-msg {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 0.35rem;
+    }
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+      nav {
+        width: 100%;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+        display: flex;
+        overflow-x: auto;
+        gap: 0.4rem;
+      }
+      nav h2 {
+        display: none;
+      }
+      .nav-btn {
+        white-space: nowrap;
+        flex: 1 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>A2 數位學習工作坊(二)－因材網</h1>
+    <p>主題：善用因材網與 AI 數位學習夥伴，打造適性教學與自主學習</p>
+    <p>帶領教師：請一邊操作、一邊想「下週要怎麼帶回班上用？」</p>
+  </header>
+
+  <div class="container">
+    <nav>
+      <h2>導覽</h2>
+      <button class="nav-btn active" data-target="sec-overview">1. 工作坊導覽</button>
+      <button class="nav-btn" data-target="sec-platform">2. 因材網＆入口</button>
+      <button class="nav-btn" data-target="sec-teaching">3. 教學應用亮點</button>
+      <button class="nav-btn" data-target="sec-ai">4. AI 學習夥伴</button>
+      <button class="nav-btn" data-target="sec-flow">5. 教師操作流程</button>
+      <button class="nav-btn" data-target="sec-quiz">6. 小測驗互動</button>
+      <button class="nav-btn" data-target="sec-plan">7. 我的實作計畫</button>
+    </nav>
+
+    <main>
+      <!-- 1. 工作坊導覽 -->
+      <section id="sec-overview" class="card">
+        <h3>
+          1. 工作坊導覽
+          <button class="toggle-btn" data-toggle="overview">收合 / 展開</button>
+        </h3>
+        <div id="content-overview" class="card-content">
+          <p>今天的目標：讓老師「看懂理念、玩熟工具、想好一堂課」。</p>
+          <table>
+            <thead>
+              <tr>
+                <th>階段</th>
+                <th>重點內容</th>
+                <th>預期收穫</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. 看見願景</td>
+                <td>適性學習、UNESCO AI 指南、教師 AI 素養</td>
+                <td>理解為何要用因材網與 AI，而不是多一個負擔</td>
+              </tr>
+              <tr>
+                <td>2. 認識工具</td>
+                <td>因材網教材、任務儀表板、知識結構、診斷報告</td>
+                <td>知道學生在平臺上看到什麼、老師可以看到什麼</td>
+              </tr>
+              <tr>
+                <td>3. 做得到操作</td>
+                <td>指派任務、科技化評量、學力測驗考古題</td>
+                <td>至少完成一次「從派任務到看報表」的完整流程</td>
+              </tr>
+              <tr>
+                <td>4. 帶回現場</td>
+                <td>撰寫一個實作情境（含年級、科目、節次）</td>
+                <td>工作坊結束後，下週就能在班上實際試做</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. 因材網＆入口 -->
+      <section id="sec-platform" class="card">
+        <h3>
+          2. 因材網與數位學習入口
+          <span>
+            <span class="tag">平臺概觀</span>
+            <button class="toggle-btn" data-toggle="platform">收合 / 展開</button>
+          </span>
+        </h3>
+        <div id="content-platform" class="card-content">
+          <p>建議老師可以現場用手機或平板同步進入下列網站：</p>
+          <ul>
+            <li>數位學習入口網：<a class="link" href="https://elearning.cloud.edu.tw" target="_blank" rel="noopener">https://elearning.cloud.edu.tw</a></li>
+            <li>教育部因材網：<a class="link" href="https://adl.edu.tw" target="_blank" rel="noopener">https://adl.edu.tw</a></li>
+          </ul>
+
+          <h4>登入與身分</h4>
+          <ul>
+            <li><span class="pill">教師／學生</span> 教育雲端帳號登入，也可串 OpenID。</li>
+            <li><span class="pill">校管理員</span> 管理班級、科任班、學扶編班、自組班級。</li>
+            <li><span class="pill">家長 / 大學伴</span> 可查看學生學習狀況。</li>
+          </ul>
+
+          <h4>課程範圍</h4>
+          <p>因材網涵蓋：</p>
+          <ul>
+            <li>國小～高中、技高、跨階段</li>
+            <li>大考專區、議題／素養、特色專區、高等教育</li>
+            <li>數學實驗室、模擬、國語文、運算思維、21 世紀素養、新住民等</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. 教學應用亮點 -->
+      <section id="sec-teaching" class="card">
+        <h3>
+          3. 因材網教學應用亮點
+          <span>
+            <span class="tag">適性教學</span>
+            <button class="toggle-btn" data-toggle="teaching">收合 / 展開</button>
+          </span>
+        </h3>
+        <div id="content-teaching" class="card-content">
+          <h4>教材型態</h4>
+          <ul>
+            <li><strong>教學影片＋檢核點</strong>：看到關鍵處會跳出題目，學生答題後才能繼續看。</li>
+            <li><strong>練習題</strong>：配合課本進度的題組，可指派成任務。</li>
+            <li><strong>動態評量</strong>：根據作答即時調整題目難度與方向。</li>
+            <li><strong>互動教材</strong>：數學實驗室、物理模擬、國語文、運算思維遊戲等。</li>
+          </ul>
+
+          <h4>任務與班級經營</h4>
+          <ul>
+            <li>任務儀表板：一眼看到全班影片觀看率、作答狀況、節點精熟度。</li>
+            <li>課程包：老師可把影片、題目、外部連結打包成「一節課」的流程，分享給其他老師。</li>
+            <li>小組與代幣：支援小組分工與代幣獎勵，方便做學習扶助或主題探究。</li>
+          </ul>
+
+          <h4>知識結構與診斷</h4>
+          <ul>
+            <li>星空圖節點顏色：灰白（未測）、橘色（待補救）、綠色（精熟）。</li>
+            <li>上下位概念箭頭：引導老師安排「向上學習」或「向下補救」。</li>
+            <li>單元診斷 & 縱貫診斷：從單一單元到跨年級，找到真正的學習斷點。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. AI 學習夥伴 -->
+      <section id="sec-ai" class="card">
+        <h3>
+          4. 因材網 AI 數位學習夥伴（e度）
+          <span>
+            <span class="tag">生成式 AI</span>
+            <button class="toggle-btn" data-toggle="ai">收合 / 展開</button>
+          </span>
+        </h3>
+        <div id="content-ai" class="card-content">
+          <p>e度把「生成式 AI」搭配因材網題庫與星空圖，讓 AI 變成可以信任的學習教練。</p>
+
+          <h4>通用型學習夥伴</h4>
+          <ul>
+            <li><strong>一般模式</strong>：用蘇格拉底式提問，先問學生、再給提示、最後才給詳解。</li>
+            <li><strong>自然探究精靈</strong>：按照 5E 探究學習環（參與、探索、解釋、精緻化、評量）帶學生走完一個探究歷程。</li>
+            <li><strong>寫作精靈</strong>：不直接代寫，而是一步步問學生主題、對象、情緒、結構，最後再生成文章草稿。</li>
+          </ul>
+
+          <h4>學科領域學習夥伴</h4>
+          <ul>
+            <li>目前提供國語、數學、英文、自然等領域。</li>
+            <li>會讀取學生在節點上的測驗狀態與錯題，從「不會的地方」開始講解。</li>
+            <li>學生新題目答錯 → 引導向下學習；答對 → 引導向上挑戰更高節點。</li>
+          </ul>
+
+          <p style="font-size:0.85rem;color:#666;">
+            小提醒：可以請學生先在 e度問完、練完，再回到實體課堂做討論與分享，讓「AI 練功、課堂應用」。
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. 教師操作流程 -->
+      <section id="sec-flow" class="card">
+        <h3>
+          5. 教師操作流程（示範腳本）
+          <span>
+            <span class="tag">手把手操作</span>
+            <button class="toggle-btn" data-toggle="flow">收合 / 展開</button>
+          </span>
+        </h3>
+        <div id="content-flow" class="card-content">
+          <h4>流程 A：科技化評量（學習扶助情境）</h4>
+          <ol>
+            <li>教師端：進入【學生報表 > 學習扶助 > 科技化評量】，選擇學扶班級。</li>
+            <li>依學生程度選擇「縱貫式診斷」節點，指派個別任務。</li>
+            <li>學生端：在【我的任務】中完成縱貫診斷。</li>
+            <li>教師端：查看診斷報告與星空圖，了解每位學生的弱點節點。</li>
+            <li>依報告再指派影片、練習題、動態評量，或安排實體補救教學。</li>
+          </ol>
+
+          <h4>流程 B：縣市學力測驗＆考古題</h4>
+          <ol>
+            <li>教師端：進入【學習扶助 > 縣市學力測驗】。</li>
+            <li>選擇「縣市學力檢測」或「學力測驗考古題」，挑選年級／科目／年度。</li>
+            <li>指派給單一學生、小組或全班，設定作答時間與代幣獎勵。</li>
+            <li>學生完成後，教師查看節點精熟度與錯題分析。</li>
+            <li>後續可搭配 AI 夥伴或實體解題課，做針對性的補救。</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 6. 小測驗互動 -->
+      <section id="sec-quiz" class="card">
+        <h3>
+          6. 小測驗互動：我會怎麼用因材網？
+          <button class="toggle-btn" data-toggle="quiz">收合 / 展開</button>
+        </h3>
+        <div id="content-quiz" class="card-content">
+          <p>請老師快速作答三題，看看自己目前的使用策略落在哪裡～</p>
+
+          <div class="quiz-question" data-answer="b">
+            <p>Q1. 想用因材網來做「適性教學」，下列哪一個功能最直接？</p>
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="a" /> A. 只使用影片，當作一般補充教材
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="b" /> B. 搭配單元／縱貫診斷報告，依星空圖安排補救任務
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q1" value="c" /> C. 把所有科目都一次指派給學生自學
+            </label>
+          </div>
+
+          <div class="quiz-question" data-answer="c">
+            <p>Q2. 想提升學生「自主學習」，比較好的做法是？</p>
+            <label class="quiz-option">
+              <input type="radio" name="q2" value="a" /> A. 老師幫學生把所有題目都做完
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q2" value="b" /> B. 完全放生，叫學生自己去按按看
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q2" value="c" /> C. 先示範一次，再請學生自己在「我的診斷報告」裡派任務給自己
+            </label>
+          </div>
+
+          <div class="quiz-question" data-answer="a">
+            <p>Q3. 想把生成式 AI 用得比較安全又有教學效果，下列哪一句比較接近工作坊精神？</p>
+            <label class="quiz-option">
+              <input type="radio" name="q3" value="a" /> A. 讓 AI 提問、給提示、出題，學生仍要自己思考與作答
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q3" value="b" /> B. 直接叫 AI 寫完作業，然後全部貼上去
+            </label>
+            <label class="quiz-option">
+              <input type="radio" name="q3" value="c" /> C. 覺得麻煩，所以完全不用
+            </label>
+          </div>
+
+          <button id="quiz-check" class="btn-primary">查看答案</button>
+          <div id="quiz-result" class="quiz-result"></div>
+        </div>
+      </section>
+
+      <!-- 7. 我的實作計畫 -->
+      <section id="sec-plan" class="card">
+        <h3>
+          7. 我的實作計畫（會存到本機）
+          <button class="toggle-btn" data-toggle="plan">收合 / 展開</button>
+        </h3>
+        <div id="content-plan" class="card-content">
+          <p>請簡單寫下你打算在學校實作的一個情境（建議包含：年級、科目、節次、想用的因材網功能）。</p>
+          <textarea id="plan-text" placeholder="例：四年級數學，單元是『三角形內角和』，打算先用縱貫診斷找出學生的弱點，再指派星空圖上的影片與練習題……"></textarea>
+          <div style="margin-top:0.5rem;">
+            <button id="plan-save" class="btn-primary">儲存到本機</button>
+          </div>
+          <p class="note-msg">
+            說明：內容會保存在這台裝置的瀏覽器（localStorage），不會上傳到伺服器。
+            下次開啟這個網頁，文字仍會自動載入。
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // 側邊導覽：滾動到指定區塊
+    const navButtons = document.querySelectorAll('.nav-btn');
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        navButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const targetId = btn.getAttribute('data-target');
+        const section = document.getElementById(targetId);
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // 卡片內容收合 / 展開
+    const toggleButtons = document.querySelectorAll('.toggle-btn');
+    toggleButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-toggle');
+        const contentEl = document.getElementById('content-' + key);
+        if (!contentEl) return;
+        const isCollapsed = contentEl.classList.toggle('collapsed');
+        btn.textContent = isCollapsed ? '展開' : '收合 / 展開';
+      });
+    });
+
+    // 小測驗檢查
+    document.getElementById('quiz-check').addEventListener('click', () => {
+      const questions = document.querySelectorAll('.quiz-question');
+      let correctCount = 0;
+      let total = questions.length;
+      let unanswered = 0;
+
+      questions.forEach((q, index) => {
+        const name = 'q' + (index + 1);
+        const selected = q.querySelector('input[name="' + name + '"]:checked');
+        const answer = q.getAttribute('data-answer');
+        if (!selected) {
+          unanswered++;
+          return;
+        }
+        if (selected.value === answer) {
+          correctCount++;
+        }
+      });
+
+      const resultEl = document.getElementById('quiz-result');
+      if (unanswered > 0) {
+        resultEl.textContent = '還有 ' + unanswered + ' 題尚未作答，先補完再看分數～';
+        resultEl.style.color = '#e67e22';
+      } else {
+        resultEl.textContent = '共 ' + total + ' 題，你答對了 ' + correctCount + ' 題。';
+        if (correctCount === total) {
+          resultEl.textContent += ' 完全抓到因材網與 AI 應用的精髓了！';
+          resultEl.style.color = '#20bf6b';
+        } else if (correctCount >= 2) {
+          resultEl.textContent += ' 已經很不錯，再多玩幾次平臺就更熟了。';
+          resultEl.style.color = '#45aaf2';
+        } else {
+          resultEl.textContent += ' 沒關係，今天就是來練功的。';
+          resultEl.style.color = '#eb3b5a';
+        }
+      }
+    });
+
+    // 實作計畫：localStorage 儲存＆載入
+    const PLAN_KEY = 'adl_workshop_plan';
+    const planTextArea = document.getElementById('plan-text');
+    const saved = localStorage.getItem(PLAN_KEY);
+    if (saved) {
+      planTextArea.value = saved;
+    }
+
+    document.getElementById('plan-save').addEventListener('click', () => {
+      localStorage.setItem(PLAN_KEY, planTextArea.value || '');
+      alert('已儲存到本機裝置，可以安心關閉頁面。');
+    });
+  </script>
+</body>
+</html>
